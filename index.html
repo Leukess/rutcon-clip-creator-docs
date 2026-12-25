@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutcon Clip Creator — Short-Form Video Studio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+      --accent2: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #13203a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: #fff; }
+    .hero {
+      padding: 56px 0 36px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Rutcon <span>Clip Creator</span></div>
+      <nav>
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Desktop Short-Form Video Production &amp; Publishing Studio</h1>
+      <p class="lead">
+        Rutcon Clip Creator is a Windows desktop application engineered by <strong>Rutkay Şahin</strong>
+        for extracting vertical 9:16 highlights, rendering synchronized word-level captions with GPU acceleration,
+        and publishing content across authorized YouTube, TikTok, and Instagram channels from one workspace.
+      </p>
+      <div class="badges">
+        <span class="badge">Python &amp; PyWebView Desktop</span>
+        <span class="badge">FFmpeg NVENC 9:16 Pipeline</span>
+        <span class="badge">Multi-Platform OAuth2 Publishing</span>
+        <span class="badge">Unified Channel Analytics</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Signal-Based Highlight Detection</h3>
+        <p>
+          Analyzes live chat velocity, engagement spikes, and transcript cadence to pinpoint high-retention
+          moments from long-form videos and broadcasts.
+        </p>
+      </div>
+      <div class="card">
+        <h3>9:16 Vertical Rendering</h3>
+        <p>
+          Hardware-accelerated FFmpeg encoding (NVENC / x264) supporting blur, split-screen, and crop layouts
+          with loudness normalization and stylized word-by-word subtitles.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Direct Multi-Platform Publishing</h3>
+        <p>
+          Connects directly to official YouTube Data API v3, TikTok Content Posting &amp; Display APIs,
+          and Meta Instagram Graph API using user-authorized OAuth2 credentials stored locally.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Creator-Owned Local Architecture</h3>
+        <p>
+          Runs locally on the creator's desktop. Credentials, rendered videos, and publishing queues remain
+          under the user's direct control without third-party data harvesting.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Rutkay Şahin &mdash; Rutcon Clip Creator</div>
+      <div>
+        Contact: <a href="mailto:rutkay1905@gmail.com">rutkay1905@gmail.com</a> &middot;
+        <a href="https://github.com/Leukess" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="./privacy.html">Privacy</a> &middot;
+        <a href="./terms.html">Terms</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
