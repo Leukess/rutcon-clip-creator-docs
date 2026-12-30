@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rutcon Clip Creator — Short-Form Video Studio</title>
+  <title>Rutcon Clip Creator — Autonomous Short-Form Video Production Studio</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
+      --bg: #070d19;
+      --card: #0f172a;
+      --card-alt: #131f38;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
       --accent: #22c55e;
       --accent2: #38bdf8;
+      --accent3: #a855f7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #13203a 0%, var(--bg) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #132242 0%, var(--bg) 52%);
       color: var(--text);
       line-height: 1.65;
     }
     .wrap {
-      max-width: 880px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 48px 24px 72px;
+      padding: 40px 24px 80px;
     }
     header {
       display: flex;
@@ -33,12 +35,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
     }
     .brand {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 800;
       letter-spacing: 0.2px;
     }
     .brand span { color: var(--accent); }
@@ -46,22 +48,40 @@
       color: var(--muted);
       text-decoration: none;
       margin-left: 20px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      font-weight: 500;
     }
     nav a:hover { color: #fff; }
     .hero {
-      padding: 56px 0 36px;
+      padding: 52px 0 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.15;
-      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 52px 0 14px;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
     .lead {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted);
-      max-width: 680px;
-      margin: 0 0 28px;
+      max-width: 780px;
+      margin: 0 0 26px;
     }
     .badges {
       display: flex;
@@ -69,19 +89,24 @@
       gap: 10px;
     }
     .badge {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       color: #bae6fd;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
+    }
+    .badge.green {
+      background: rgba(34, 197, 94, 0.11);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
-      margin-top: 32px;
+      margin-top: 22px;
     }
     .card {
       background: var(--card);
@@ -89,16 +114,61 @@
       border-radius: 14px;
       padding: 22px;
     }
+    .card .step {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
     .card h3 {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: #fff;
     }
-    .card p {
+    .card p, .card li {
       margin: 0;
       color: var(--muted);
       font-size: 0.94rem;
     }
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .card li { margin-bottom: 6px; }
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stack-table th, .stack-table td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .stack-table th {
+      color: #f8fafc;
+      background: var(--card-alt);
+      width: 28%;
+    }
+    .stack-table td { color: var(--muted); }
+    .stack-table tr:last-child th, .stack-table tr:last-child td { border-bottom: none; }
+    .callout {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.09), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .callout h3 { margin: 0 0 8px; color: #fff; font-size: 1.05rem; }
+    .callout p { margin: 0; color: var(--text); font-size: 0.95rem; }
     footer {
       margin-top: 64px;
       padding-top: 24px;
@@ -120,53 +190,191 @@
       <div class="brand">Rutcon <span>Clip Creator</span></div>
       <nav>
         <a href="./index.html">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#stack">Tech Stack</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
       </nav>
     </header>
 
     <section class="hero">
-      <h1>Desktop Short-Form Video Production &amp; Publishing Studio</h1>
+      <div class="eyebrow">Engineered &amp; Developed by Rutkay Şahin</div>
+      <h1>Autonomous Short-Form Video Production &amp; 4-Platform Publishing Platform</h1>
       <p class="lead">
-        Rutcon Clip Creator is a Windows desktop application engineered by <strong>Rutkay Şahin</strong>
-        for extracting vertical 9:16 highlights, rendering synchronized word-level captions with GPU acceleration,
-        and publishing content across authorized YouTube, TikTok, and Instagram channels from one workspace.
+        <strong>Rutcon Clip Creator</strong> is a creator-owned desktop studio and 24/7 cloud automation platform
+        engineered by <strong>Rutkay Şahin</strong>. It monitors long-form broadcasts and videos across YouTube, Kick,
+        and Twitch, isolates complete high-retention highlights, renders <strong>9:16 (1080&times;1920)</strong> vertical
+        clips with synchronized karaoke captions, enforces strict quality control, and schedules native distribution
+        to <strong>YouTube Shorts</strong>, <strong>TikTok</strong>, <strong>Instagram Reels</strong>, and
+        <strong>Facebook Reels</strong>.
       </p>
       <div class="badges">
-        <span class="badge">Python &amp; PyWebView Desktop</span>
-        <span class="badge">FFmpeg NVENC 9:16 Pipeline</span>
-        <span class="badge">Multi-Platform OAuth2 Publishing</span>
-        <span class="badge">Unified Channel Analytics</span>
+        <span class="badge green">24/7 Autonomous Cloud Engine</span>
+        <span class="badge">Windows Desktop Studio (PyWebView)</span>
+        <span class="badge">FFmpeg NVENC / x264 9:16 Pipeline</span>
+        <span class="badge">YouTube &middot; TikTok &middot; Instagram &middot; Facebook</span>
+        <span class="badge">Telegram Remote Control</span>
+        <span class="badge">Fail-Closed Quality Control</span>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Signal-Based Highlight Detection</h3>
-        <p>
-          Analyzes live chat velocity, engagement spikes, and transcript cadence to pinpoint high-retention
-          moments from long-form videos and broadcasts.
-        </p>
+    <section>
+      <h2>Project Purpose &amp; Goals</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Zero-Touch Multi-Niche Production</h3>
+          <p>
+            Operate independent, language-locked content channels (Global English &amp; Regional Turkish) across
+            Finance, Technology, Football, Podcasts, and Gaming without manual scrubbing, cutting, or re-uploading.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Broadcast-Grade Vertical Polish</h3>
+          <p>
+            Automatically reframe 16:9 sources into 1080&times;1920 vertical videos with smart face/gameplay layouts,
+            loudness normalization, opening 3.5-second hooks, word-level highlighted subtitles, and retention bars.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Creator-Owned Infrastructure</h3>
+          <p>
+            All OAuth2 tokens, SQLite publishing queues, analytics, and rendered videos stay exclusively on the
+            creator's own Windows workstation and private Linux server &mdash; zero third-party SaaS dependency.
+          </p>
+        </div>
       </div>
-      <div class="card">
-        <h3>9:16 Vertical Rendering</h3>
-        <p>
-          Hardware-accelerated FFmpeg encoding (NVENC / x264) supporting blur, split-screen, and crop layouts
-          with loudness normalization and stylized word-by-word subtitles.
-        </p>
+    </section>
+
+    <section id="pipeline">
+      <h2>End-to-End Production Pipeline</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="step">Stage 01 &mdash; Discovery</div>
+          <h3>Parallel Channel Radar &amp; Niche Shield</h3>
+          <p>
+            Scans curated and tracked channels in parallel with performance-weighted selection. Pre-download niche
+            and language filters reject off-topic uploads and prevent same-day creator duplication before any media
+            is downloaded.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step">Stage 02 &mdash; Selection</div>
+          <h3>Highlight Scoring &amp; Boundary Snapping</h3>
+          <p>
+            Analyzes time-coded transcripts (Value, Emotion, Curiosity, Proof) and live chat velocity z-scores to
+            pinpoint complete, self-contained moments. Downloads only the exact padded window and snaps start/end
+            points to clean sentence boundaries.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step">Stage 03 &mdash; Rendering</div>
+          <h3>9:16 Vertical Composition &amp; Subtitles</h3>
+          <p>
+            Encodes crisp 1080&times;1920 video via NVIDIA NVENC or libx264 with auto layout detection (blur,
+            split-screen, centered crop), EBU R128 loudness normalization, Whisper word-level karaoke captions
+            (Neon Green / Gold / Cyan with Turkish <code>İ/ı</code> accuracy), and hook/takeaway banners.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step">Stage 04 &mdash; Verification</div>
+          <h3>Fail-Closed Quality Control Gatekeeper</h3>
+          <p>
+            Audits every rendered clip against its actual spoken transcript before queueing. Rejects off-niche
+            content, language mismatches, intro/filler segments, low word-density clips, and mid-sentence cuts.
+            Unverified clips are safely discarded rather than published.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step">Stage 05 &mdash; Packaging</div>
+          <h3>Platform-Native Hooks &amp; Metadata</h3>
+          <p>
+            Builds factually grounded, high-CTR YouTube Shorts titles, ALL-CAPS opening hooks, debate-driven
+            captions, and clean platform-specific hashtag sets (automatically stripping <code>#shorts</code>
+            from TikTok, Instagram, and Facebook).
+          </p>
+        </div>
+        <div class="card">
+          <div class="step">Stage 06 &mdash; Distribution</div>
+          <h3>Warm-Up Queue &amp; 4-Platform Publishing</h3>
+          <p>
+            Schedules jobs in a persistent SQLite queue respecting per-profile daily warm-up quotas and
+            prime-time hours with &plusmn;15 min randomized jitter. Publishes via official OAuth2 APIs with
+            exponential retry backoff and Cloudflare R2 staging for Meta Reels.
+          </p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Direct Multi-Platform Publishing</h3>
-        <p>
-          Connects directly to official YouTube Data API v3, TikTok Content Posting &amp; Display APIs,
-          and Meta Instagram Graph API using user-authorized OAuth2 credentials stored locally.
-        </p>
+    </section>
+
+    <section id="capabilities">
+      <h2>Platform Capabilities &amp; Operations</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>4-Platform Direct Publishing</h3>
+          <ul>
+            <li><strong>YouTube Data API v3:</strong> Automated Shorts upload, category/privacy control, daily quota protection, first-comment CTA, and live analytics.</li>
+            <li><strong>TikTok Content Posting &amp; Display APIs:</strong> Desktop PKCE OAuth2, direct/inbox upload, and creator metric tracking.</li>
+            <li><strong>Instagram &amp; Facebook Reels (Meta Graph API):</strong> Automated Reels container publishing backed by transient Cloudflare R2 media staging.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Desktop Studio &harr; 24/7 Cloud Sync</h3>
+          <ul>
+            <li><strong>Windows Desktop Studio:</strong> Native PyWebView/WebView2 interface (<code>ClipCreator.exe</code>) for manual editing, cached re-rendering, and profile management.</li>
+            <li><strong>Live SSH Bridge:</strong> Monitors the 24/7 Linux <code>systemd</code> service, live queue, and server logs directly from the desktop app.</li>
+            <li><strong>Zero Double-Production:</strong> Local and cloud modes coordinate cleanly so the cloud server runs 24/7 even when the PC is powered off.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Telegram Remote Control &amp; Health</h3>
+          <ul>
+            <li><strong>Mobile Management:</strong> <code>/durum</code>, <code>/kuyruk</code>, <code>/otopilot</code>, <code>/uret</code>, <code>/rapor</code>, plus inline Publish Now / Delete buttons.</li>
+            <li><strong>Self-Maintaining Server:</strong> 6-hour automatic disk cleanup (48h retention), Meta/OAuth token expiry checks, throttled critical alerts, and 22:00 daily digest reports.</li>
+            <li><strong>Automated Test Suite:</strong> Verified by 56 unit and integration tests covering analysis, QC, copy formatting, scheduling, and sync.</li>
+          </ul>
+        </div>
       </div>
-      <div class="card">
-        <h3>Creator-Owned Local Architecture</h3>
+    </section>
+
+    <section id="stack">
+      <h2>Technology Stack</h2>
+      <table class="stack-table">
+        <tr>
+          <th>Core Runtime</th>
+          <td>Python 3.11 / 3.12, PyInstaller (<code>ClipCreator.exe</code>), <code>pytest</code> (56 automated tests)</td>
+        </tr>
+        <tr>
+          <th>Video &amp; Audio Engine</th>
+          <td>FFmpeg (<code>h264_nvenc</code> GPU &amp; <code>libx264</code> CPU), <code>yt-dlp</code>, Face Detection, EBU R128 Audio Normalization</td>
+        </tr>
+        <tr>
+          <th>Speech &amp; Subtitles</th>
+          <td><code>faster-whisper</code>, Whisper <code>large-v3-turbo</code>, ASS/SSA Word-Level Karaoke Renderer</td>
+        </tr>
+        <tr>
+          <th>Desktop &amp; Remote UI</th>
+          <td>PyWebView (Edge WebView2), HTML5/CSS3/JS, OpenSSH Live Telemetry Bridge, Telegram Bot API</td>
+        </tr>
+        <tr>
+          <th>Storage &amp; Scheduling</th>
+          <td>SQLite (<code>publish_queue.db</code>), Cloudflare R2 Object Storage, JSON Profile &amp; Telemetry Stores</td>
+        </tr>
+        <tr>
+          <th>Official Social APIs</th>
+          <td>YouTube Data API v3, TikTok Content Posting &amp; Display APIs, Meta Instagram &amp; Facebook Graph APIs</td>
+        </tr>
+        <tr>
+          <th>24/7 Cloud Hosting</th>
+          <td>Oracle Cloud Ubuntu ARM64, <code>systemd</code> Headless Service (<code>rutcon-autopilot.service</code>)</td>
+        </tr>
+      </table>
+
+      <div class="callout">
+        <h3>Authorship &amp; Ownership</h3>
         <p>
-          Runs locally on the creator's desktop. Credentials, rendered videos, and publishing queues remain
-          under the user's direct control without third-party data harvesting.
+          <strong>Rutcon Clip Creator</strong> &mdash; including its architecture, video rendering pipeline,
+          quality-control system, desktop studio, cloud automation service, and multi-platform integrations &mdash;
+          is designed, developed, and maintained solely by <strong>Rutkay Şahin</strong>.
         </p>
       </div>
     </section>
@@ -176,6 +384,7 @@
       <div>
         Contact: <a href="mailto:rutkay1905@gmail.com">rutkay1905@gmail.com</a> &middot;
         <a href="https://github.com/Leukess" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/rutkay-%C5%9Fahin-0a9b7b339/" target="_blank" rel="noopener">LinkedIn</a> &middot;
         <a href="./privacy.html">Privacy</a> &middot;
         <a href="./terms.html">Terms</a>
       </div>
