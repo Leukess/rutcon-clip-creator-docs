@@ -39,7 +39,7 @@ flowchart LR
     J --> K["Telegram Telemetry &\nDaily Digest"]
 ```
 
-For a complete module-by-module engineering breakdown, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+For a complete module-by-module engineering breakdown, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
@@ -152,7 +152,7 @@ run.bat live "https://kick.com/channel"
 ```
 
 ### 24/7 Headless Cloud Server (Ubuntu / Oracle Cloud)
-See [deploy/README_ORACLE.md](deploy/README_ORACLE.md) for the complete one-command `systemd` setup and Telegram configuration.
+See the full 24/7 server architecture and operational telemetry breakdown in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### Running Tests
 ```powershell
@@ -164,8 +164,7 @@ pytest -q
 
 ## 📄 Documentation & Legal
 
-- [System Architecture & Module Guide](docs/ARCHITECTURE.md)
-- [Cloud 24/7 Deployment Guide](deploy/README_ORACLE.md)
+- [System Architecture & Module Guide](ARCHITECTURE.md)
 - [Project Overview Portal](https://leukess.github.io/rutcon-clip-creator-docs/)
 - [Privacy Policy](https://leukess.github.io/rutcon-clip-creator-docs/privacy.html)
 - [Terms of Service](https://leukess.github.io/rutcon-clip-creator-docs/terms.html)
